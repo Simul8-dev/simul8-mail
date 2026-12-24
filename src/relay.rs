@@ -36,6 +36,14 @@ pub async fn smtp_relay(
     headers: HeaderMap,
     Json(body): Json<Value>,
 ) -> Result<Json<Value>, (StatusCode, String)> {
+    if let Some(env_id) = state.env_id {
+        if let Err((status, msg)) =
+            simul8::runtime::gate_protocol(&state.runtime, env_id, "smtp-relay").await
+        {
+            return Err((status, msg));
+        }
+    }
+
     let to = body
         .get("to")
         .and_then(|v| v.as_str())
