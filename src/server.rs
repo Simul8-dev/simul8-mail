@@ -39,7 +39,13 @@ pub async fn build_state(core: sentin8::shell::ServiceCore) -> anyhow::Result<Ap
             simul8::contracts::SimulatorFamily::Mail,
             SIMULATORS,
             SCHEMA,
-        )),
+        )
+            .declaring(simul8::contracts::ProviderConfigDeclaration {
+                provider_kind: "smtp_relay".to_string(),
+                config_keys: vec!["gateway_url".to_string(), "bearer_token".to_string()],
+                target: "post.gateways.gateway_url".to_string(),
+                description: "A post gateway row pointing at the simulator relay".to_string(),
+            })),
         pool: core.pool.clone(),
         shell_config: core.config.clone(),
         workload_registry,
