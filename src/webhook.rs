@@ -34,12 +34,11 @@ pub async fn receive_webhook(
     headers: HeaderMap,
     body: axum::body::Bytes,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
-    if let Some(env_id) = state.env_id {
-        if let Err((status, msg)) =
-            simul8::runtime::gate_protocol(&state.runtime, env_id, "webhook").await
-        {
-            return Err((status, msg));
-        }
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "webhook")
+            .await
+    {
+        return Err((status, msg));
     }
 
     let configured = state.webhook_secret.as_deref().unwrap_or("");
