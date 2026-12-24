@@ -7,9 +7,10 @@
 
 use utoipa::OpenApi;
 
-/// OpenAPI spec for the mail simulator.
+/// OpenAPI spec for the Simul8:Mail simulator.
 #[derive(OpenApi)]
 #[openapi(
+    info(title = "Simul8:Mail", version = "1.0.0"),
     paths(crate::handlers::health),
     tags(
         (name = "mail", description = "HTTP SMTP relay gateway and signed webhook receiver"),

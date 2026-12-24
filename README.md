@@ -1,6 +1,6 @@
 # Simul8:Mail
 
-**Website: [simul8.sentin8.dev](https://simul8.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
+**Website: [simul.sentin8.dev](https://simul.sentin8.dev/)** - the product pages, the per-service design of record, and the security model.
 
 The HTTP SMTP relay gateway and signed webhook receiver simulator (COMM-4,
 COMM-10).
