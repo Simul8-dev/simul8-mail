@@ -108,8 +108,14 @@ pub async fn health() -> Json<serde_json::Value> {
 /// console or a test without an HTTP provider adapter.
 pub async fn relay_test(
     axum::extract::State(state): axum::extract::State<AppState>,
+    headers: axum::http::HeaderMap,
     Json(req): Json<serde_json::Value>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    if let Err((status, msg)) =
+        simul8::runtime::gate_protocol(&state.runtime, state.env_id, &headers, "smtp-relay").await
+    {
+        return Err((status, msg));
+    }
     let to = req
         .get("to")
         .and_then(|v| v.as_str())
